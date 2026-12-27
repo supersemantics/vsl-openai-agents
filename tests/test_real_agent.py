@@ -15,6 +15,7 @@ from agents import (
     ToolExecutionConfig,
     ToolInputGuardrailTripwireTriggered,
     function_tool,
+    handoff,
     tool_namespace,
 )
 from agents.testing import ScriptedModel, assistant_message, function_call
@@ -305,3 +306,36 @@ async def test_a_gated_agent_reached_by_handoff():
     with pytest.raises(VSLGateDenied):
         await Runner.run(triage, "refund", run_config=NO_TRACING)
     assert executed == []
+
+
+async def test_gating_an_agent_that_handoffs_already_point_at():
+    """Pins the README's caveat: gate_agent returns a copy, so an existing
+    handoff keeps reaching the ungated original. Changing its tools in place
+    gates the handoff too."""
+    refunded: list[float] = []
+
+    @function_tool
+    def issue_refund(amount: float) -> str:
+        """Issue a refund."""
+        refunded.append(amount)
+        return "ok"
+
+    def model():
+        return ScriptedModel([
+            [function_call("transfer_to_refunds", {}, call_id="h")],
+            [function_call("issue_refund", {"amount": 900.0}, call_id="r")],
+            [assistant_message("done")],
+        ])
+
+    refunds = Agent(name="refunds", tools=[issue_refund])
+    triage = Agent(name="triage", handoffs=[handoff(refunds)])
+    gate = VSLToolGate({"issue_refund": cap_gate})
+
+    gate.gate_agent(refunds)
+    await Runner.run(triage, "refund", run_config=RunConfig(model=model(), tracing_disabled=True))
+    assert refunded == [900.0]
+
+    refunds.tools = gate.gate_tools(refunds.tools)
+    with pytest.raises(VSLGateDenied):
+        await Runner.run(triage, "refund", run_config=RunConfig(model=model(), tracing_disabled=True))
+    assert refunded == [900.0]

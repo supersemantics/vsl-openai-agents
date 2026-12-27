@@ -38,6 +38,6 @@ dev = ["pytest>=7", "pytest-asyncio>=0.23", "super-semantics-vsl[spec]"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "demo"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

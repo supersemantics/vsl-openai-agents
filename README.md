@@ -16,6 +16,15 @@ Is not:
 - Automatic interception. The gate must be attached to each agent whose tools it guards.
 - A gate for every kind of tool. See [What can be gated](#what-can-be-gated).
 
+## See the difference
+
+[`demo/`](demo/) runs OpenAI's own airline customer service example without VSL and then with it. Without VSL the agent changes a stranger's booking, gives away a business seat, double-books a seat and puts a child in an exit row. With VSL each of those is stopped before the tool runs, and an ordinary seat change still goes through. The demo uses a scripted model, so it needs no API key:
+
+```bash
+pip install -e .
+python demo/compare.py
+```
+
 ## Install
 
 From a local clone of this repo:
@@ -134,7 +143,14 @@ refund_tool = refunds.as_tool(tool_name="refunds", tool_description="Handle refu
                               failure_error_function=None)
 ```
 
-Gate each agent that has guarded tools, including those reached by handoff: `gate_agent` changes only the agent you give it.
+### Handoffs
+
+Gate each agent that has guarded tools, including those reached by handoff. `gate_agent` returns a copy, and a handoff created earlier still points at the ungated original. So gate an agent before you build handoffs to it, or, if the handoffs already exist, change its tools in place:
+
+```python
+refund_agent.tools = gate.gate_tools(refund_agent.tools)
+await gate.verify_agent(refund_agent)
+```
 
 ## What else in the turn runs
 
@@ -230,4 +246,4 @@ The tests need no API key: they drive the SDK's own `Runner` with its scripted t
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE). The OpenAI example in `demo/upstream/` is under its own [MIT License](demo/upstream/LICENSE).
