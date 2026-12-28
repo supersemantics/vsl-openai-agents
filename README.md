@@ -18,7 +18,7 @@ Is not:
 
 ## See the difference
 
-[`demo/`](demo/) runs OpenAI's own airline customer service example without VSL and then with it. Without VSL the agent changes a stranger's booking, gives away a business seat, double-books a seat and puts a child in an exit row. With VSL each of those is stopped before the tool runs, and an ordinary seat change still goes through. The demo uses a scripted model, so it needs no API key:
+[`demo/`](https://github.com/supersemantics/vsl-openai-agents/tree/HEAD/demo) runs OpenAI's own airline customer service example without VSL and then with it. Without VSL the agent changes a stranger's booking, gives away a business seat, double-books a seat and puts a child in an exit row. With VSL each of those is stopped before the tool runs, and an ordinary seat change still goes through. The demo uses a scripted model, so it needs no API key:
 
 ```bash
 pip install -e .
@@ -27,13 +27,11 @@ python demo/compare.py
 
 ## Install
 
-From a local clone of this repo:
-
 ```bash
-pip install -e .
+pip install vsl-openai-agents
 ```
 
-This installs vsl-core (`super-semantics-vsl`, imported as `vsl_core`) and `openai-agents` (imported as `agents`) with it.
+This installs vsl-core (`super-semantics-vsl`, imported as `vsl_core`) and `openai-agents` (imported as `agents`) with it. From a local clone of this repo: `pip install -e ".[dev]"`.
 
 ## Usage
 
@@ -246,4 +244,4 @@ The tests need no API key: they drive the SDK's own `Runner` with its scripted t
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE). The OpenAI example in `demo/upstream/` is under its own [MIT License](demo/upstream/LICENSE).
+Apache License 2.0. See [LICENSE](https://github.com/supersemantics/vsl-openai-agents/blob/HEAD/LICENSE). The OpenAI example in `demo/upstream/` is under its own [MIT License](https://github.com/supersemantics/vsl-openai-agents/blob/HEAD/demo/upstream/LICENSE).

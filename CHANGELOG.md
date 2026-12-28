@@ -2,7 +2,7 @@
 
 What changed in each release, and why. Newest first.
 
-## 0.1.0 (unreleased): first version
+## 0.1.0 (2026-12-29): first version
 
 **Added:** `OpenAIAgentsAdapter`, a vsl-core `VSLAdapter` that passes `run_conformance_suite`, and
 `VSLToolGate`, which runs compiled gates before named function tools through the OpenAI Agents
